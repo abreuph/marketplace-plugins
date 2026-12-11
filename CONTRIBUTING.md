@@ -20,7 +20,14 @@ Preserve arquivos de licença e autoria. Publique apenas conteúdo que você pod
 
 Não inclua `.git`, `node_modules`, links simbólicos, credenciais ou arquivos privados. Nomes como `.env*`, `*.pem`, `*.key`, `id_rsa*`, `*.p12` e `credentials*` exigem remoção antes de publicar. Verificar nomes não substitui revisar o conteúdo.
 
-O fluxo planejado no Bithub limita cada snapshot a 2.000 entradas, 100 MiB de conteúdo e 25 MiB compactados. A validação automática dessas regras no repositório ainda será implementada; neste scaffold a revisão é manual.
+Cada snapshot é limitado a 2.000 arquivos, 100 MiB de conteúdo e 25 MiB compactados. O workflow de validação verifica manifesto, caminhos, nomes duplicados, arquivos sensíveis, links e limites sem executar recursos dos plugins. Execute localmente com Python 3.12:
+
+```sh
+python -m unittest discover -s scripts -p 'test_*.py'
+python scripts/validate_catalog.py
+```
+
+A validação automática não substitui a revisão de conteúdo, autoria e licença.
 
 Hooks e servidores MCP podem executar código na máquina de quem instalar. Isso deve estar claro na descrição e na revisão. Não execute código do plugin para validar uma contribuição.
 
