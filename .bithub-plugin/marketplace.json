@@ -1,0 +1,8 @@
+{
+  "name": "bithub-plugins",
+  "owner": {
+    "name": "Bithub"
+  },
+  "plugins": [],
+  "description": "Plugins compartilhados pela comunidade do Bithub."
+}
