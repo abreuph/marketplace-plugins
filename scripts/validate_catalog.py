@@ -13,7 +13,7 @@ MAX_FILES = 2000
 MAX_BYTES = 100 * 1024 * 1024
 MAX_ZIP_BYTES = 25 * 1024 * 1024
 MAX_MANIFEST_BYTES = 1024 * 1024
-NAME = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}\Z")
+NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z")
 RESERVED = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
 
 

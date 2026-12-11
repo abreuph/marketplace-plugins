@@ -84,6 +84,17 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validator.validate(self.root)
 
+    def test_ascii_names_match_app_and_remain_case_insensitive(self):
+        self.plugin()
+        (self.root / "plugins/demo").rename(self.root / "plugins/Rune")
+        self.entries[0].update(name="Rune", source="./plugins/Rune")
+        self.manifest()
+        self.assertEqual(validator.validate(self.root), (1, 1))
+        self.entries.append({"name": "rune", "source": "./plugins/rune", "version": "1.0.0"})
+        self.manifest()
+        with self.assertRaises(ValueError):
+            validator.validate(self.root)
+
 
 if __name__ == "__main__":
     unittest.main()
